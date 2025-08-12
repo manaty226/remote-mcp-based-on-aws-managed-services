@@ -41,10 +41,29 @@ This repository provides a sample implementation of a remote Model Context Proto
 3. After deployment, note the output values for the API endpoint and Cognito User Pool details.
 
 ### Usage
-- Use the provided OpenAPI spec (`infra/openapi.yaml`) to understand the API structure and endpoints.
-- Authenticate using Cognito to obtain a JWT token, then call the API Gateway endpoint with the token in the `Authorization` header.
-- The API Gateway will validate the token and authorize access accordingly.
 
+To verify operation with MCP Inspector:
+1. Run MCP Inspector
+```
+npx @modelcontextprotocol/inspector
+```
+2. Open MCP Inspector in your browser
+3. Select `Streamable HTTP` transport and enter `https://<YOUR API GATEWAY HOST>/mcp` as the URL
+4. Click Connect to establish a connection and then use MCP tool
+
+To verify operation with VSCode:
+1. Open VSCode and edit the `.vscode/mcp.json` file
+2. Modify it to include the following content:
+    ```json
+    {
+         "servers": {
+              "get-uuid": {
+                    "url": "https://<YOUR API GATEWAY HOST>/mcp/get-uuid"
+              }
+         }
+    }
+    ```
+3. Save the file and start the MCP server
 ## File Structure
 - `infra/` - Terraform scripts for provisioning AWS resources
 - `mcp-server/` - (Optional) Sample Lambda or Dockerfile for extension (not required for core functionality)
